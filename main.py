@@ -69,7 +69,7 @@ def extract_metadata_from_text(content, file_name, category, file_path):
 
     raw_keywords = extract_section(
         content,
-        "TỪ KHÓA"
+        "TỪ KHOÁ"
     )
 
     keywords = []
@@ -81,6 +81,17 @@ def extract_metadata_from_text(content, file_name, category, file_path):
             if kw.strip()
         ]
 
+    # NEW
+    case_description = extract_section(
+        content,
+        "TRƯỜNG HỢP"
+    )
+
+    classification_question = extract_section(
+        content,
+        "CÂU HỎI PHÂN LOẠI"
+    )
+
     auto_keywords = [
         procedure_name,
         file_name.replace(".txt", "").replace("_", " ").lower(),
@@ -91,13 +102,14 @@ def extract_metadata_from_text(content, file_name, category, file_path):
         if kw and kw not in keywords:
             keywords.append(kw)
 
-    # xoá key trùng
     keywords = list(dict.fromkeys(keywords))
 
     return {
         "procedure_type": category.lower(),
         "procedure_name": procedure_name,
         "keywords": keywords,
+        "case_description": case_description,
+        "classification_question": classification_question,
         "source": file_name,
         "source_path": file_path,
         "full_category": category.replace("_", " ").title()
@@ -177,6 +189,8 @@ def ingest_data(force_rebuild=True):
                         "\n\n",
                         "\nTHỦ TỤC:",
                         "\nTỪ KHÓA:",
+                        "\nTRƯỜNG HỢP",
+                        "\nCÂU HỎI PHÂN LOẠI",
                         "\nTHÀNH PHẦN HỒ SƠ:",
                         "\nTRÌNH TỰ THỰC HIỆN:",
                         "\nTHỜI HẠN:",

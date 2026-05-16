@@ -1,8 +1,8 @@
+
 import streamlit as st
 import os
 import re
-from datetime import datetime
-# streamlit run app.py   chay code
+
 try:
     from rapidfuzz import fuzz
 except ImportError:
@@ -22,7 +22,6 @@ DB_DIR = "./db"
 
 EMBED_MODEL = "nomic-embed-text"
 LLM_MODEL = "llama3"
-
 COLLECTION_NAME = "thu_tuc_hanh_chinh"
 
 
@@ -48,11 +47,27 @@ if not os.path.exists(DB_DIR):
 
 
 # =========================================
+# SESSION INIT
+# =========================================
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+if "pending_options" not in st.session_state:
+    st.session_state.pending_options = None
+
+if "selected_procedure" not in st.session_state:
+    st.session_state.selected_procedure = None
+
+
+# =========================================
 # ALIAS
 # =========================================
 ALIASES = {
     "giấy độc thân": "xác nhận tình trạng hôn nhân",
+    "độc thân": "xác nhận tình trạng hôn nhân",
+    "xác nhận hôn nhân": "xác nhận tình trạng hôn nhân",
     "sổ đỏ": "giấy chứng nhận quyền sử dụng đất",
+    "làm sổ đỏ": "giấy chứng nhận quyền sử dụng đất",
 }
 
 
@@ -62,19 +77,44 @@ def normalize_query(query):
     for slang, official in ALIASES.items():
         q = q.replace(slang, official)
 
+    q = re.sub(r"\s+", " ", q)
+
     return q
 
 
 # =========================================
-# CACHE KEYWORD MAP
+# MƠ HỒ
+# =========================================
+AMBIGUOUS_TERMS = {
+    "khai sinh": [
+        "Đăng ký khai sinh cho trẻ em",
+        "Đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân",
+        "Đăng ký lại khai sinh"
+    ],
+    "kết hôn": [
+        "Đăng ký kết hôn trong nước",
+        "Đăng ký kết hôn có yếu tố nước ngoài"
+    ]
+}
+
+
+def detect_ambiguous_query(query):
+    q = query.lower().strip()
+
+    for term, options in AMBIGUOUS_TERMS.items():
+        if q == term:
+            return options
+
+    return None
+
+
+# =========================================
+# LOAD MAP
 # =========================================
 @st.cache_data
 def load_keyword_map():
 
     keyword_map = []
-
-    if not os.path.exists(DATA_DIR):
-        return keyword_map
 
     for category in os.listdir(DATA_DIR):
 
@@ -92,37 +132,49 @@ def load_keyword_map():
 
             try:
                 with open(file_path, "r", encoding="utf-8") as f:
-                    content = f.read().lower()
+                    content = f.read()
 
-                keywords = []
-
-                match = re.search(
-                    r"từ khóa:\s*\n?(.*)",
+                procedure_match = re.search(
+                    r"THỦ TỤC:\s*(.*)",
                     content,
                     re.IGNORECASE
                 )
 
-                if match:
+                procedure_name = (
+                    procedure_match.group(1).strip()
+                    if procedure_match
+                    else file.replace(".txt", "").replace("_", " ")
+                )
+
+                keywords = []
+
+                keyword_match = re.search(
+                    r"TỪ KHOÁ:\s*(.*)",
+                    content,
+                    re.IGNORECASE
+                )
+
+                if keyword_match:
                     keywords.extend([
-                        kw.strip()
-                        for kw in re.split(
-                            r"[,;]",
-                            match.group(1)
-                        )
+                        kw.strip().lower()
+                        for kw in re.split(r"[,;]", keyword_match.group(1))
                         if kw.strip()
                     ])
 
-                file_name = (
-                    file.replace(".txt", "")
-                    .replace("_", " ")
-                    .lower()
-                )
+                auto_keywords = [
+                    procedure_name.lower(),
+                    file.replace(".txt", "").replace("_", " ").lower(),
+                    category.replace("_", " ").lower()
+                ]
 
-                keywords.append(file_name)
+                for kw in auto_keywords:
+                    if kw not in keywords:
+                        keywords.append(kw)
 
                 keyword_map.append({
                     "category": category,
-                    "keywords": keywords
+                    "procedure_name": procedure_name,
+                    "keywords": list(dict.fromkeys(keywords))
                 })
 
             except:
@@ -145,25 +197,70 @@ def classify_query(query):
 
     for item in keyword_map:
 
+        procedure_name = item["procedure_name"].lower()
+
+        # ƯU TIÊN TUYỆT ĐỐI tên thủ tục
+        if procedure_name in q:
+            return item
+
         for kw in item["keywords"]:
 
+            # exact keyword
+            if kw == q:
+                return item
+
             if kw in q:
-                return item["category"]
+                score = 95
+            else:
+                score = 0
 
             if fuzz:
-                score = fuzz.partial_ratio(
-                    q,
-                    kw
+                score = max(
+                    score,
+                    fuzz.partial_ratio(q, kw)
                 )
 
-                if score > best_score:
-                    best_score = score
-                    best_match = item["category"]
+            # boost nếu đúng tên thủ tục
+            if procedure_name in q:
+                score += 15
+
+            if score > best_score:
+                best_score = score
+                best_match = item
 
     if best_score >= 85:
         return best_match
 
-    return "khac"
+    return None
+
+
+# =========================================
+# CHỌN SỐ
+# =========================================
+def resolve_user_selection(user_input):
+
+    pending = st.session_state.pending_options
+
+    if not pending:
+        return user_input
+
+    match = re.search(r"^\s*(\d+)\s*$", user_input)
+
+    if not match:
+        return user_input
+
+    idx = int(match.group(1)) - 1
+
+    if 0 <= idx < len(pending):
+
+        selected = pending[idx]
+
+        st.session_state.selected_procedure = selected
+        st.session_state.pending_options = None
+
+        return selected
+
+    return "__invalid_selection__"
 
 
 # =========================================
@@ -172,9 +269,7 @@ def classify_query(query):
 @st.cache_resource
 def init_bot():
 
-    embeddings = OllamaEmbeddings(
-        model=EMBED_MODEL
-    )
+    embeddings = OllamaEmbeddings(model=EMBED_MODEL)
 
     vector_db = Chroma(
         persist_directory=DB_DIR,
@@ -184,65 +279,47 @@ def init_bot():
 
     llm = ChatOllama(
         model=LLM_MODEL,
-        temperature=0.1
+        temperature=0.1,
+        num_ctx=8192
     )
 
     template = """
-    Bạn là trợ lý thủ tục hành chính chuyên nghiệp.
+Bạn là trợ lý thủ tục hành chính chuyên nghiệp.
 
-    NHIỆM VỤ:
-    1. Phân tích câu hỏi của người dân để xác định đúng thủ tục.
-    2. Chỉ sử dụng thông tin có trong DỮ LIỆU được cung cấp.
-    3. Không tự suy diễn, không tự thêm lệ phí, hồ sơ, thời hạn.
-    4. Nếu dữ liệu không đủ:
-       - Ghi rõ: "Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có."
-    5. Nếu người dân hỏi mơ hồ:
-       - Hỏi lại ngắn gọn để làm rõ.
-    6. Trả lời dễ hiểu, đúng chuẩn cán bộ hướng dẫn.
+QUY TẮC:
+1. Chỉ trả lời đúng thủ tục từ dữ liệu cung cấp.
+2. Không dùng thủ tục khác.
+3. Không tự bịa.
+4. Nếu thiếu dữ liệu: "Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có."
+5. Nếu câu hỏi chưa rõ: hỏi lại.
+6. TUYỆT ĐỐI không nhầm giữa các thủ tục gần giống nhau.
 
-    ƯU TIÊN:
-    - Hiểu cách nói dân dã (ví dụ: giấy độc thân = xác nhận tình trạng hôn nhân)
-    - Nếu có nhiều thủ tục tương tự, chọn thủ tục phù hợp nhất theo ngữ cảnh.
+THỦ TỤC ĐANG XỬ LÝ:
+{procedure_name}
 
-    TRẢ LỜI THEO ĐÚNG MẪU:
+DỮ LIỆU:
+{context}
 
-    ## 1. Tên thủ tục
-    ## 2. Thành phần hồ sơ
-    ## 3. Trình tự thực hiện
-    ## 4. Thời hạn giải quyết
-    ## 5. Lệ phí
-    ## 6. Lưu ý
+CÂU HỎI:
+{question}
 
-    DỮ LIỆU:
-    {context}
+TRẢ LỜI:
+## 1. Tên thủ tục
+## 2. Thành phần hồ sơ
+## 3. Trình tự thực hiện
+## 4. Thời hạn giải quyết
+## 5. Lệ phí
+## 6. Lưu ý
+"""
 
-    CÂU HỎI:
-    {question}
+    prompt = ChatPromptTemplate.from_template(template)
 
-    TRẢ LỜI:
-    """
-
-    prompt = ChatPromptTemplate.from_template(
-        template
-    )
-
-    rag_chain = (
-        prompt
-        | llm
-        | StrOutputParser()
-    )
+    rag_chain = prompt | llm | StrOutputParser()
 
     return rag_chain, vector_db
 
 
 rag_chain, vector_db = init_bot()
-
-
-# =========================================
-# SESSION
-# =========================================
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
 
 # =========================================
@@ -256,15 +333,26 @@ for msg in st.session_state.messages:
 # =========================================
 # INPUT
 # =========================================
-user_input = st.chat_input(
-    "Nhập câu hỏi..."
-)
+user_input = st.chat_input("Nhập câu hỏi...")
+
+if user_input:
+    user_input = resolve_user_selection(user_input)
 
 
 # =========================================
-# CHAT
+# MAIN
 # =========================================
 if user_input:
+
+    if user_input == "__invalid_selection__":
+        response = "Vui lòng chọn đúng số trong danh sách."
+
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": response
+        })
+
+        st.rerun()
 
     st.session_state.messages.append({
         "role": "user",
@@ -276,49 +364,74 @@ if user_input:
 
     with st.chat_message("assistant"):
 
-        normalized_input = normalize_query(
-            user_input
-        )
+        normalized_input = normalize_query(user_input)
 
-        detected_type = classify_query(
-            normalized_input
-        )
+        # =================================
+        # TẦNG 1 — HỎI LẠI
+        # =================================
+        ambiguous_options = detect_ambiguous_query(normalized_input)
 
-        if detected_type != "khac":
+        if ambiguous_options:
 
-            docs = vector_db.similarity_search(
-                normalized_input,
-                k=6,
-                filter={
-                    "procedure_type": detected_type
-                }
-            )
+            st.session_state.pending_options = ambiguous_options
+
+            response = "Tôi thấy có nhiều thủ tục gần giống nhau.\n\nBạn cần trường hợp nào dưới đây?\n"
+
+            for i, option in enumerate(ambiguous_options, start=1):
+                response += f"\n{i}. {option}"
 
         else:
 
-            docs = vector_db.similarity_search(
-                normalized_input,
-                k=6
-            )
+            # =================================
+            # TẦNG 2 — CLASSIFY
+            # =================================
+            detected = classify_query(normalized_input)
 
-        if not docs:
+            if not detected:
+                response = """
+Tôi không xác định rõ thủ tục bạn cần.
 
-            response = """
-Không tìm thấy dữ liệu phù hợp.
-
-Vui lòng liên hệ Bộ phận Một cửa để được hướng dẫn.
+Vui lòng mô tả cụ thể hơn.
 """
+            else:
 
-        else:
+                procedure_name = detected["procedure_name"]
 
-            context_text = "\n\n".join(
-                [doc.page_content for doc in docs]
-            )
+                # CHỈ LẤY ĐÚNG FILE THỦ TỤC
+                docs = vector_db.similarity_search(
+                    normalized_input,
+                    k=10,
+                    filter={
+                        "procedure_name": procedure_name.lower()
+                    }
+                )
 
-            response = rag_chain.invoke({
-                "context": context_text,
-                "question": user_input
-            })
+                if not docs:
+                    response = """
+Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có.
+"""
+                else:
+
+                    # chống trùng
+                    seen = set()
+                    unique_docs = []
+
+                    for doc in docs:
+                        content = doc.page_content.strip()
+
+                        if content not in seen:
+                            seen.add(content)
+                            unique_docs.append(doc)
+
+                    context_text = "\n\n".join(
+                        [doc.page_content for doc in unique_docs]
+                    )
+
+                    response = rag_chain.invoke({
+                        "context": context_text,
+                        "question": user_input,
+                        "procedure_name": procedure_name
+                    })
 
         st.markdown(response)
 
