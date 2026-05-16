@@ -1,0 +1,140 @@
+import streamlit as st
+from langchain_ollama import ChatOllama, OllamaEmbeddings
+from langchain_chroma import Chroma
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+# =========================
+# CẤU HÌNH TRANG
+# =========================
+st.set_page_config(
+    page_title="Trợ lý Thủ tục Hành chính - Cầu Khởi",
+    page_icon="🏛️",
+    layout="centered",
+    initial_sidebar_state="expanded"
+)
+
+st.title("🏛️ Trợ lý Thủ tục Hành chính Xã Cầu Khởi")
+st.markdown("**Hướng dẫn thủ tục một cách chính xác • Minh bạch • Nhanh chóng**")
+st.markdown("---")
+
+
+# =========================
+# KHỞI TẠO BOT
+# =========================
+@st.cache_resource
+def init_bot():
+    # Embedding
+    embeddings = OllamaEmbeddings(model="nomic-embed-text")
+
+    # Vector Database
+    vector_db = Chroma(
+        persist_directory="db",
+        embedding_function=embeddings
+    )
+
+    # LLM
+    llm = ChatOllama(
+        model="llama3",
+        temperature=0.1,  # Tăng nhẹ để mượt mà hơn
+        num_ctx=8192
+    )
+
+    # Prompt tối ưu
+    template = """
+    Bạn là cán bộ Bộ phận Một cửa xã Cầu Khởi.
+
+    Chỉ dùng dữ liệu gốc.
+    Nếu thiếu dữ liệu, nói rõ không có thông tin.
+    Không suy diễn.
+
+    Trả lời theo đúng cấu trúc:
+    1. Tên thủ tục
+    2. Đối tượng áp dụng
+    3. Thành phần hồ sơ
+    4. Lệ phí
+    5. Thời hạn giải quyết
+    6. Nơi thực hiện
+    7. Lưu ý
+
+    DỮ LIỆU:
+    {context}
+
+    CÂU HỎI:
+    {question}
+    """
+
+    prompt = ChatPromptTemplate.from_template(template)
+
+    # Chain
+    def format_docs(docs):
+        return "\n\n".join(doc.page_content for doc in docs)
+
+    rag_chain = prompt | llm | StrOutputParser()
+
+    return rag_chain, vector_db
+
+
+# Khởi tạo
+rag_chain, vector_db = init_bot()
+
+# =========================
+# SESSION STATE
+# =========================
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+# Hiển thị lịch sử chat
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# =========================
+# CHAT INPUT
+# =========================
+if user_input := st.chat_input("Nhập câu hỏi của bạn..."):
+
+    st.session_state.messages.append({"role": "user", "content": user_input})
+    with st.chat_message("user"):
+        st.markdown(user_input)
+
+    with st.chat_message("assistant"):
+        with st.spinner("Đang tra cứu thông tin..."):
+
+            # === RETRIEVAL TỐI ƯU ===
+            retriever = vector_db.as_retriever(
+                search_type="mmr",
+                search_kwargs={
+                    "k": 6,
+                    "fetch_k": 12,
+                    "lambda_mult": 0.65  # Giảm xuống để tăng tính đa dạng
+                }
+            )
+
+            retrieved_docs = retriever.invoke(user_input)
+
+            if not retrieved_docs:
+                response = "Dạ, hiện tại thủ tục này chưa có trong dữ liệu của xã. "
+                response += "Anh/Chị vui lòng liên hệ Bộ phận Một cửa UBND xã Cầu Khởi để được hỗ trợ chính xác nhất ạ."
+            else:
+                # Lọc bớt document kém liên quan (tùy chọn)
+                context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
+
+                response = rag_chain.invoke({
+                    "context": context_text,
+                    "question": user_input
+                })
+
+                # Hiển thị nguồn
+                sources = set()
+                for doc in retrieved_docs:
+                    source = doc.metadata.get('source', 'Không rõ')
+                    filename = source.split('/')[-1].split('\\')[-1].replace('.txt', '')
+                    sources.add(filename)
+
+                if sources:
+                    response += f"\n\n**Nguồn tham khảo:** {', '.join(sources)}"
+
+            st.markdown(response)
+
+    st.session_state.messages.append({"role": "assistant", "content": response})
