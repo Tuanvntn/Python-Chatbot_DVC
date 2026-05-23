@@ -2,6 +2,7 @@
 import streamlit as st
 import os
 import re
+import unicodedata
 
 try:
     from rapidfuzz import fuzz
@@ -58,6 +59,19 @@ if "pending_options" not in st.session_state:
 if "selected_procedure" not in st.session_state:
     st.session_state.selected_procedure = None
 
+# =========================================
+# REMOVE VIETNAMESE ACCENTS
+# =========================================
+def remove_vietnamese_accents(text):
+
+    text = unicodedata.normalize("NFD", text)
+
+    text = "".join(
+        c for c in text
+        if unicodedata.category(c) != "Mn"
+    )
+
+    return text
 
 # =========================================
 # ALIAS
@@ -72,15 +86,24 @@ ALIASES = {
 
 
 def normalize_query(query):
+
     q = query.lower().strip()
 
+    # bỏ dấu tiếng Việt
+    q = remove_vietnamese_accents(q)
+
+    # alias
     for slang, official in ALIASES.items():
+
+        slang = remove_vietnamese_accents(slang)
+        official = remove_vietnamese_accents(official)
+
         q = q.replace(slang, official)
 
+    # xoá khoảng trắng dư
     q = re.sub(r"\s+", " ", q)
 
     return q
-
 
 # =========================================
 # MƠ HỒ
@@ -91,10 +114,16 @@ AMBIGUOUS_TERMS = {
         "Đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân",
         "Đăng ký lại khai sinh"
     ],
-    "kết hôn": [
+    "ket hon": [
         "Đăng ký kết hôn trong nước",
         "Đăng ký kết hôn có yếu tố nước ngoài"
-    ]
+    ],
+    "chung thuc":[
+        "Chứng thực chữ ký trong các giấy tờ, văn bản",
+        "Chứng thực hợp đồng, giao dịch liên quan đến tài sản là động sản, quyền sử dụng đất, nhà ở",
+        "Chứng thực văn bản thỏa thuận phân chia di sản mà di sản là động sản, quyền sử dụng đất, nhà ở",
+        "Chứng thực việc sửa đổi, bổ sung, hủy bỏ hợp đồng, giao dịch"
+    ],
 }
 
 

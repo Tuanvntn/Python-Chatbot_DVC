@@ -36,6 +36,9 @@ def clean_text(text):
 # EXTRACT LINE BLOCK
 # =========================================
 def extract_section(content, section_name):
+    """
+    section_names: list ví dụ ["TỪ KHÓA", "TỪ KHOÁ"]
+    """
     pattern = rf"{section_name}:\s*\n?(.*?)(?:\n[A-ZÀ-Ỹ ]+:|$)"
     match = re.search(pattern, content, re.IGNORECASE | re.DOTALL)
 
@@ -69,7 +72,7 @@ def extract_metadata_from_text(content, file_name, category, file_path):
 
     raw_keywords = extract_section(
         content,
-        "TỪ KHOÁ"
+        ["TỪ KHÓA", "TỪ KHOÁ", "TU KHOA"]
     )
 
     keywords = []
