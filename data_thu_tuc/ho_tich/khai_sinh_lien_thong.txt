@@ -13,7 +13,7 @@ Tờ khai tham gia bảo hiểm y tế cho trẻ dưới 6 tuổi
 
 TRÌNH TỰ THỰC HIỆN:
 Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
-Chọn mục Dịch vụ công liên thông.
+Chọn mục Dịch vụ công liên thông: Khai sinh, khai tử.
 Chọn thủ tục “Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ BHYT cho trẻ em dưới 6 tuổi”.
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
 Sau khi kê khai thành công, mang Giấy chứng sinh bản chính đến Trung tâm hành chính công xã Cầu Khởi để hoàn tất thủ tục.

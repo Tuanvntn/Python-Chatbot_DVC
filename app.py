@@ -112,7 +112,7 @@ AMBIGUOUS_TERMS = {
     "khai sinh": [
         "Đăng ký khai sinh cho trẻ em",
         "Đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân",
-        "Đăng ký lại khai sinh"
+        "Đăng ký lại khai sinh ( Đã có giấy khai sinh, nhưng không trong sổ bộ)"
     ],
     "ket hon": [
         "Đăng ký kết hôn trong nước",
@@ -122,7 +122,9 @@ AMBIGUOUS_TERMS = {
         "Chứng thực chữ ký trong các giấy tờ, văn bản",
         "Chứng thực hợp đồng, giao dịch liên quan đến tài sản là động sản, quyền sử dụng đất, nhà ở",
         "Chứng thực văn bản thỏa thuận phân chia di sản mà di sản là động sản, quyền sử dụng đất, nhà ở",
-        "Chứng thực việc sửa đổi, bổ sung, hủy bỏ hợp đồng, giao dịch"
+        "Chứng thực việc sửa đổi, bổ sung, hủy bỏ hợp đồng, giao dịch",
+        "Chứng thực văn bản từ chối nhận di sản",
+        "Chứng thực di chúc"
     ],
 }
 
@@ -333,6 +335,7 @@ CÂU HỎI:
 {question}
 
 TRẢ LỜI:
+## Đây là câu trả lời:
 ## 1. Tên thủ tục
 ## 2. Thành phần hồ sơ
 ## 3. Trình tự thực hiện

@@ -9,7 +9,7 @@ CCCD hoặc căn cước của người chết và người kê khai
 
 TRÌNH TỰ THỰC HIỆN:
 Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
-Chọn mục Dịch vụ công liên thông.
+Chọn mục Dịch vụ công liên thông: Khai sinh, khai tử.
 Chọn thủ tục “liên thông về đăng ký khai tử, xoá đăng ký thường trú, hưởng chế độ tử tuất...”.
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
 Sau khi kê khai thành công, chờ tin nhắn hồ sơ đã hoàn thành thì đến Trung tâm hành chính công xã Cầu Khởi để hoàn tất thủ tục.
