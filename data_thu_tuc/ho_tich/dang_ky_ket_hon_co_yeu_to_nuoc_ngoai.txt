@@ -9,7 +9,7 @@ Giấy xác nhận tình trạng hôn nhân của 2 bên đăng ký kết hôn (
 Giấy xác nhận của tổ chức y tế trong hoặc ngoài nước xác nhận các bên có khả năng nhận thức và làm chủ được hành vi của mình.
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
 Tìm thủ tục "đăng ký kết hôn có yếu tố nước ngoài", chọn cơ quan thực (tỉnh, phường/xã)
 Chọn mục nộp trực tuyến
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.

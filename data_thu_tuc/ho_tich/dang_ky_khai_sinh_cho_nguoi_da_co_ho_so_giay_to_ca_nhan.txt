@@ -9,7 +9,7 @@ Văn bản cam đoan của người yêu cầu (theo mẫu tải trên dichvucon
 Giấy uỷ quyền (nếu có)
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
 Tìm thủ tục "đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân", chọn cơ quan thực (tỉnh, phường/xã)
 Chọn mục nộp trực tuyến
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.

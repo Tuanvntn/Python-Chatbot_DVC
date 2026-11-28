@@ -9,7 +9,7 @@ THÀNH PHẦN HỒ SƠ:
 - Giấy uỷ quyền (nếu có).
 
 TRÌNH TỰ THỰC HIỆN:
-1. Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
 2. Tìm kiếm từ khóa: “Cấp giấy xác nhận tình trạng hôn nhân”, chọn cơ quan thực (tỉnh, phường/xã)
 3. Chọn Nộp trực tuyến.
 4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.

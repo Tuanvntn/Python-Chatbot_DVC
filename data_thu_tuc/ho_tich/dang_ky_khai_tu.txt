@@ -8,7 +8,7 @@ Căn cước hoặc căn cước công dân (của người kê khai và ngườ
 Giấy uỷ quyền (nếu có)
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
 Tìm thủ tục "đăng ký khai tử", chọn cơ quan thực (tỉnh, phường/xã)
 Chọn mục nộp trực tuyến
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.

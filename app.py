@@ -156,6 +156,10 @@ AMBIGUOUS_TERMS = {
         "Đăng ký kết hôn trong nước",
         "Đăng ký kết hôn có yếu tố nước ngoài"
     ],
+    "khai tu":[
+        "Đăng ký khai tử",
+        "Đăng ký khai tử liên thông cho người hưởng chế độ hằng tháng"
+    ],
     "chung thuc":[
         "Chứng thực chữ ký trong các giấy tờ, văn bản",
         "Chứng thực hợp đồng, giao dịch liên quan đến tài sản là động sản, quyền sử dụng đất, nhà ở",
@@ -181,19 +185,17 @@ def detect_ambiguous_query(query):
 # LOAD MAP
 # =========================================
 @st.cache_data
+@st.cache_data
 def load_keyword_map():
-
     keyword_map = []
 
     for category in os.listdir(DATA_DIR):
-
         cat_path = os.path.join(DATA_DIR, category)
 
         if not os.path.isdir(cat_path):
             continue
 
         for file in os.listdir(cat_path):
-
             if not file.endswith(".txt"):
                 continue
 
@@ -215,38 +217,39 @@ def load_keyword_map():
                     else file.replace(".txt", "").replace("_", " ")
                 )
 
-                keywords = []
+                raw_keywords = []
 
                 keyword_match = re.search(
                     r"TỪ KHOÁ:\s*(.*)",
                     content,
-                    re.IGNORECASE
+                    re.IGNORECASE | re.DOTALL
                 )
 
                 if keyword_match:
-                    keywords.extend([
-                        kw.strip().lower()
-                        for kw in re.split(r"[,;]", keyword_match.group(1))
+                    kw_block = re.split(r"\n[A-ZÀ-Ỹ ]+:", keyword_match.group(1))[0]
+                    raw_keywords.extend([
+                        kw.strip()
+                        for kw in re.split(r"[,;\n]", kw_block)
                         if kw.strip()
                     ])
 
-                auto_keywords = [
-                    procedure_name.lower(),
-                    file.replace(".txt", "").replace("_", " ").lower(),
-                    category.replace("_", " ").lower()
-                ]
+                raw_keywords.extend([
+                    procedure_name,
+                    file.replace(".txt", "").replace("_", " "),
+                    category.replace("_", " ")
+                ])
 
-                for kw in auto_keywords:
-                    if kw not in keywords:
-                        keywords.append(kw)
+                keywords = list(dict.fromkeys([
+                    normalize_query(kw) for kw in raw_keywords if kw.strip()
+                ]))
 
                 keyword_map.append({
                     "category": category,
                     "procedure_name": procedure_name,
-                    "keywords": list(dict.fromkeys(keywords))
+                    "keywords": keywords
                 })
 
-            except:
+            except Exception:
                 continue
 
     return keyword_map
@@ -256,42 +259,28 @@ def load_keyword_map():
 # CLASSIFY
 # =========================================
 def classify_query(query):
-
     q = normalize_query(query)
-
     keyword_map = load_keyword_map()
 
     best_match = None
     best_score = 0
 
     for item in keyword_map:
+        proc_norm = normalize_query(item["procedure_name"])
 
-        procedure_name = item["procedure_name"].lower()
-
-        # ƯU TIÊN TUYỆT ĐỐI tên thủ tục
-        if procedure_name in q:
+        if proc_norm in q:
             return item
 
-        for kw in item["keywords"]:
+        sorted_kws = sorted(item["keywords"], key=len, reverse=True)
 
-            # exact keyword
+        for kw in sorted_kws:
             if kw == q:
                 return item
 
             if kw in q:
-                score = 95
+                score = 90 + min(len(kw) / 10, 9)
             else:
-                score = 0
-
-            if fuzz:
-                score = max(
-                    score,
-                    fuzz.partial_ratio(q, kw)
-                )
-
-            # boost nếu đúng tên thủ tục
-            if procedure_name in q:
-                score += 15
+                score = fuzz.partial_ratio(q, kw) if fuzz else 0
 
             if score > best_score:
                 best_score = score
@@ -353,37 +342,47 @@ def init_bot():
     )
 
     template = """
-Bạn là trợ lý thủ tục hành chính chuyên nghiệp.
+    Bạn là trợ lý thủ tục hành chính chuyên nghiệp.
 
-QUY TẮC:
-1. Chỉ trả lời đúng thủ tục từ dữ liệu cung cấp.
-2. Không dùng thủ tục khác.
-3. Không tự bịa.
-4. Nếu thiếu dữ liệu: "Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có."
-5. Nếu câu hỏi chưa rõ: hỏi lại.
-6. TUYỆT ĐỐI không nhầm giữa các thủ tục gần giống nhau.
-7. Giữ nguyên định dạng danh sách đánh số từng bước (1., 2., 3...) và xuống dòng rõ ràng, không gộp các bước thành một đoạn văn.
-8. Nếu trong dữ liệu có thẻ [IMG: đường_dẫn_ảnh], giữ nguyên vẹn thẻ đó trên một dòng riêng ngay dưới bước tương ứng; không tự bịa đường dẫn mới.
+    QUY TẮC:
+    1. Chỉ trả lời đúng thủ tục từ dữ liệu cung cấp.
+    2. Không dùng thủ tục khác, không tự bịa.
+    3. Nếu thiếu dữ liệu: "Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có."
+    4. TUYỆT ĐỐI không nhầm giữa các thủ tục gần giống nhau.
+    5. Trình bày rõ ràng bằng Markdown:
+       - Nội dung của mỗi mục BẮT BUỘC phải xuống dòng mới ngay bên dưới tiêu đề (không viết dính trên cùng một dòng với tiêu đề).
+       - Mục "2. Thành phần hồ sơ" và "6. Lưu ý": trình bày từng ý bằng gạch đầu dòng (- ).
+       - Mục "3. Trình tự thực hiện": đánh số thứ tự từng bước rõ ràng (1., 2., 3...) và mỗi bước nằm trên một dòng riêng biệt.
+    6. Nếu trong dữ liệu có thẻ [IMG: đường_dẫn_ảnh], giữ nguyên vẹn thẻ đó trên một dòng riêng ngay dưới bước hướng dẫn tương ứng.
 
+    THỦ TỤC ĐANG XỬ LÝ:
+    {procedure_name}
 
-THỦ TỤC ĐANG XỬ LÝ:
-{procedure_name}
+    DỮ LIỆU:
+    {context}
 
-DỮ LIỆU:
-{context}
+    CÂU HỎI:
+    {question}
 
-CÂU HỎI:
-{question}
+    TRẢ LỜI:
+    ## 1. Tên thủ tục
+    {procedure_name}
 
-TRẢ LỜI:
-## Đây là câu trả lời:
-## 1. Tên thủ tục
-## 2. Thành phần hồ sơ
-## 3. Trình tự thực hiện
-## 4. Thời hạn giải quyết
-## 5. Lệ phí
-## 6. Lưu ý
-"""
+    ## 2. Thành phần hồ sơ
+    - ...
+
+    ## 3. Trình tự thực hiện
+    1. ...
+
+    ## 4. Thời hạn giải quyết
+    ...
+
+    ## 5. Lệ phí
+    - ...
+
+    ## 6. Lưu ý
+    - ...
+    """
 
     prompt = ChatPromptTemplate.from_template(template)
 
