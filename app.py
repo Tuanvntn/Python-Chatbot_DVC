@@ -38,7 +38,45 @@ st.set_page_config(
 st.title("🏛️ Trợ lý Thủ tục Hành chính")
 st.markdown("---")
 
+# =========================================
+# RENDER MESSAGE WITH IMAGES
+# =========================================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+def render_message_with_images(text: str):
+    # Tách văn bản và các cụm thẻ [IMG: ...] liên tiếp
+    tokens = re.split(r'(\[IMG:\s*[^\]]+\])', text, flags=re.IGNORECASE)
+    image_buffer = []
+
+    def flush_images():
+        if not image_buffer:
+            return
+        valid_paths = [
+            os.path.join(BASE_DIR, p)
+            for p in image_buffer
+            if os.path.exists(os.path.join(BASE_DIR, p))
+        ]
+        if len(valid_paths) == 1:
+            st.image(valid_paths[0], use_container_width=True)
+        elif len(valid_paths) > 1:
+            cols = st.columns(min(len(valid_paths), 3))  # Tối đa 3 ảnh/hàng
+            for idx, img_path in enumerate(valid_paths):
+                with cols[idx % 3]:
+                    st.image(img_path, use_container_width=True)
+        image_buffer.clear()
+
+    for token in tokens:
+        token = token.strip()
+        if not token:
+            continue
+        if token.upper().startswith("[IMG:") and token.endswith("]"):
+            rel_path = token[5:-1].strip().strip("'\"")
+            image_buffer.append(rel_path)
+        else:
+            flush_images()
+            st.markdown(token)
+
+    flush_images()
 # =========================================
 # DB CHECK
 # =========================================
@@ -324,6 +362,9 @@ QUY TẮC:
 4. Nếu thiếu dữ liệu: "Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có."
 5. Nếu câu hỏi chưa rõ: hỏi lại.
 6. TUYỆT ĐỐI không nhầm giữa các thủ tục gần giống nhau.
+7. Giữ nguyên định dạng danh sách đánh số từng bước (1., 2., 3...) và xuống dòng rõ ràng, không gộp các bước thành một đoạn văn.
+8. Nếu trong dữ liệu có thẻ [IMG: đường_dẫn_ảnh], giữ nguyên vẹn thẻ đó trên một dòng riêng ngay dưới bước tương ứng; không tự bịa đường dẫn mới.
+
 
 THỦ TỤC ĐANG XỬ LÝ:
 {procedure_name}
@@ -359,7 +400,10 @@ rag_chain, vector_db = init_bot()
 # =========================================
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
+        if msg["role"] == "assistant":
+            render_message_with_images(msg["content"])
+        else:
+            st.markdown(msg["content"])
 
 
 # =========================================
@@ -465,7 +509,7 @@ Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có.
                         "procedure_name": procedure_name
                     })
 
-        st.markdown(response)
+        render_message_with_images(response)
 
     st.session_state.messages.append({
         "role": "assistant",

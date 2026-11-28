@@ -35,11 +35,12 @@ def clean_text(text):
 # =========================================
 # EXTRACT LINE BLOCK
 # =========================================
-def extract_section(content, section_name):
-    """
-    section_names: list ví dụ ["TỪ KHÓA", "TỪ KHOÁ"]
-    """
-    pattern = rf"{section_name}:\s*\n?(.*?)(?:\n[A-ZÀ-Ỹ ]+:|$)"
+def extract_section(content, section_names):
+    if isinstance(section_names, str):
+        section_names = [section_names]
+
+    joined_names = "|".join(re.escape(name) for name in section_names)
+    pattern = rf"(?:{joined_names}):\s*\n?(.*?)(?:\n[A-ZÀ-Ỹ ]+:|$)"
     match = re.search(pattern, content, re.IGNORECASE | re.DOTALL)
 
     if match:
@@ -107,15 +108,22 @@ def extract_metadata_from_text(content, file_name, category, file_path):
 
     keywords = list(dict.fromkeys(keywords))
 
+    image_paths = [
+        m.strip()
+        for m in re.findall(r"\[IMG:\s*(.*?)\]", content)
+        if m.strip()
+    ]
     return {
         "procedure_type": category.lower(),
         "procedure_name": procedure_name,
-        "keywords": keywords,
+        "keywords": ", ".join(keywords),
         "case_description": case_description,
         "classification_question": classification_question,
         "source": file_name,
         "source_path": file_path,
-        "full_category": category.replace("_", " ").title()
+        "full_category": category.replace("_", " ").title(),
+        "images": ", ".join(image_paths),
+        "has_images": len(image_paths) > 0
     }
 
 
