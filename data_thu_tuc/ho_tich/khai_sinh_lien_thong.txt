@@ -1,4 +1,5 @@
 THỦ TỤC: Liên thông đăng ký khai sinh - đăng ký thường trú - cấp thẻ BHYT cho trẻ em dưới 6 tuổi
+
 TỪ KHOÁ:
 khai sinh liên thông, làm giấy khai sinh, khai sinh online, nhập hộ khẩu trẻ em, cấp thẻ BHYT trẻ em, liên thông khai sinh thường trú BHYT, dịch vụ công liên thông khai sinh, dang ky khai sinh cho con, khai sinh cho con, lien thong khai sinh, dang ky khai sinh cho tre em, đăng ký khai sinh cho trẻ em
 
@@ -15,18 +16,22 @@ TRÌNH TỰ THỰC HIỆN:
 Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
+
 Chọn mục Dịch vụ công liên thông: Khai sinh, khai tử.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt1.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt1.png]
+
 Chọn thủ tục “Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ BHYT cho trẻ em dưới 6 tuổi”.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt2.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt2.png]
+
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt3.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt4.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt5.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt6.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt7.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt8.png]
-Sau khi kê khai thành công, mang Giấy chứng sinh bản chính đến Trung tâm hành chính công xã Cầu Khởi để hoàn tất thủ tục.
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt3.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt4.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt5.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt6.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt7.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt8.png]
+
+Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết qua sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ).

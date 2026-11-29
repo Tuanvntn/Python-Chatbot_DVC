@@ -1,4 +1,5 @@
 THỦ TỤC: Thủ tục đăng ký kết hôn
+
 TỪ KHOÁ:
 dang ky ket hon, đăng ký kết hôn, kết hôn, ket hon, thủ tục đăng ký kết hôn, thủ tục kết hôn, thu tuc dang ky ket hon, thu tuc ket hon
 
@@ -8,6 +9,7 @@ Căn cước hoặc căn cước công dân
 
 TRÌNH TỰ THỰC HIỆN:
 Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+
 Tìm thủ tục "đăng ký kết hôn", chọn cơ quan thực (tỉnh, phường/xã)
 Chọn mục nộp trực tuyến
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.

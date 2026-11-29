@@ -13,11 +13,12 @@ from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-
+from datetime import datetime
 
 # =========================================
 # CONFIG
 # =========================================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = "./data_thu_tuc"
 DB_DIR = "./db"
 
@@ -25,6 +26,21 @@ EMBED_MODEL = "nomic-embed-text"
 LLM_MODEL = "llama3"
 COLLECTION_NAME = "thu_tuc_hanh_chinh"
 
+from datetime import datetime
+
+UNKNOWN_LOG_FILE = os.path.join(BASE_DIR, "unknown_queries.txt")
+
+def log_unknown_query(query: str, reason: str = "không tìm thấy dữ liệu"):
+    clean_q = re.sub(r"\s+", " ", query.strip())
+    if not clean_q:
+        return
+
+    # Tránh ghi trùng liên tiếp cùng một câu hỏi trong 1 phút
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    line = f"[{timestamp}] ({reason}) {clean_q}\n"
+
+    with open(UNKNOWN_LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(line)
 
 # =========================================
 # PAGE
@@ -170,12 +186,17 @@ AMBIGUOUS_TERMS = {
     ],
 }
 
+GENERIC_DOC_TERMS = {
+    "cccd", "can cuoc", "can cuoc cong dan", "cmnd",
+    "giay to", "ho so", "vneid", "ban sao"
+}
+
 
 def detect_ambiguous_query(query):
-    q = query.lower().strip()
+    q = normalize_query(query)
 
     for term, options in AMBIGUOUS_TERMS.items():
-        if q == term:
+        if q == normalize_query(term):
             return options
 
     return None
@@ -254,39 +275,47 @@ def load_keyword_map():
 
     return keyword_map
 
-
 # =========================================
 # CLASSIFY
 # =========================================
 def classify_query(query):
-    q = normalize_query(query)
-    keyword_map = load_keyword_map()
+    q = normalize_query(query).strip()
+    if not q or q in GENERIC_DOC_TERMS:
+        return None
 
+    keyword_map = load_keyword_map()
     best_match = None
     best_score = 0
 
     for item in keyword_map:
         proc_norm = normalize_query(item["procedure_name"])
 
-        if proc_norm in q:
+        if proc_norm == q or (len(proc_norm) >= 6 and proc_norm in q):
             return item
 
         sorted_kws = sorted(item["keywords"], key=len, reverse=True)
 
         for kw in sorted_kws:
+            if not kw:
+                continue
+
             if kw == q:
                 return item
 
-            if kw in q:
+            if len(kw) >= 5 and kw in q:
                 score = 90 + min(len(kw) / 10, 9)
+            elif len(q) >= 6 and q in kw and (len(q) / len(kw)) >= 0.65:
+                score = 88
+            elif len(q) >= 8 and len(kw) >= 8 and fuzz:
+                score = fuzz.token_set_ratio(q, kw)
             else:
-                score = fuzz.partial_ratio(q, kw) if fuzz else 0
+                score = 0
 
             if score > best_score:
                 best_score = score
                 best_match = item
 
-    if best_score >= 85:
+    if best_score >= 90:
         return best_match
 
     return None
@@ -463,11 +492,11 @@ if user_input:
             detected = classify_query(normalized_input)
 
             if not detected:
-                response = """
-Tôi không xác định rõ thủ tục bạn cần.
-
-Vui lòng mô tả cụ thể hơn.
-"""
+                log_unknown_query(user_input, reason="chưa có từ khóa/thủ tục")
+                response = (
+                    "Tôi chưa xác định rõ thủ tục bạn cần. Vui lòng mô tả cụ thể hơn.\n\n"
+                    "Hệ thống đã ghi nhận từ khóa này để kiểm tra và cập nhật thêm dữ liệu."
+                )
             else:
 
                 procedure_name = detected["procedure_name"]

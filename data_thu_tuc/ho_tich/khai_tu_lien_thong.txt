@@ -1,4 +1,5 @@
 THỦ TỤC: Liên thông đăng ký khai tử - xoá đăng ký thường trú - trợ cấp mai táng phí
+
 TỪ KHOÁ:
 Đăng ký khai tử liên thông cho người hưởng chế độ hằng tháng, khai tu, khai tử, khai tử liên thông, khai tu lien thong, làm giấy khai tử, lam giay khai tu, khai tử online, khai tu online, liên thông khai tử, lien thong khai tu, dịch vụ công liên thông khai tử, dich vu cong lien thong khai tu, dang ky khai tu lien thong, đăng ký khai tử liên thông, lien thong khai tu, khai tu ket hop mai tang phi, khai tử kết hợp mai táng phí, che do cho nguoi moi chet, chế độ cho người mới chết.
 
@@ -11,19 +12,23 @@ TRÌNH TỰ THỰC HIỆN:
 Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
+
 Chọn mục Dịch vụ công liên thông: Khai sinh, khai tử.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/kslt1.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/kslt1.png]
+
 Chọn thủ tục “liên thông về đăng ký khai tử, xoá đăng ký thường trú, hưởng chế độ tử tuất...”.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt1.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt1.png]
+
 Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt2.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt3.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt4.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt5.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt6.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt7.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ktlt8.png]
-Sau khi kê khai thành công, chờ tin nhắn hồ sơ đã hoàn thành thì đến Trung tâm hành chính công xã Cầu Khởi để hoàn tất thủ tục.
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt2.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt3.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt4.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt5.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt6.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt7.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt8.png]
+
+Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).
