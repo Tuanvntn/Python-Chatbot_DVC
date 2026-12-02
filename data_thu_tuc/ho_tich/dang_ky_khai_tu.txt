@@ -1,7 +1,7 @@
 THỦ TỤC: Thủ tục đăng ký khai tử
 
 TỪ KHOÁ:
-dang ky khai tu, đăng ký khai tử, khai tử, khai tu, nguoi chet, người chết, thủ tục người chết, thu tuc nguoi chet, thu tuc khai tu, thủ tục khai tử
+dang ky khai tu, khai tu, nguoi chet, thu tuc nguoi chet, thủ tục khai tử, 1.000656
 
 THÀNH PHẦN HỒ SƠ:
 Tờ khai đăng ký khai tử(theo mẫu tải trên dichvucong.gov.vn)
@@ -9,23 +9,23 @@ Căn cước hoặc căn cước công dân (của người kê khai và ngườ
 Giấy uỷ quyền (nếu có)
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/dn1.jpeg]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/dn2.jpeg]
 
-Tìm thủ tục "đăng ký khai tử", chọn cơ quan thực (tỉnh, phường/xã)
+2. Tìm thủ tục "đăng ký khai tử" hoặc mã số "1.000656", chọn cơ quan thực (tỉnh, phường/xã)
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/kt1.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/kt2.png]
 
-Chọn mục nộp trực tuyến
+3. Chọn mục nộp trực tuyến
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/kt3.png]
 
-Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
+4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/kt4.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/kt5.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/kt6.png]
 
-Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết qua sẽ báo qua tin nhắn SMS).
+5. Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).

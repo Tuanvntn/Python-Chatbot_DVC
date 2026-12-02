@@ -32,6 +32,7 @@ UNKNOWN_LOG_FILE = os.path.join(BASE_DIR, "unknown_queries.txt")
 
 def log_unknown_query(query: str, reason: str = "không tìm thấy dữ liệu"):
     clean_q = re.sub(r"\s+", " ", query.strip())
+    clean_q = re.sub(r"\d{9,12}", "[số]", clean_q)
     if not clean_q:
         return
 
@@ -45,13 +46,9 @@ def log_unknown_query(query: str, reason: str = "không tìm thấy dữ liệu"
 # =========================================
 # PAGE
 # =========================================
-st.set_page_config(
-    page_title="Trợ lý Thủ tục Hành chính",
-    page_icon="🏛️",
-    layout="centered"
-)
-
+st.set_page_config(page_title="Trợ lý Thủ tục Hành chính", page_icon="🏛️", layout="centered")
 st.title("🏛️ Trợ lý Thủ tục Hành chính")
+st.caption("Trung tâm Phục vụ hành chính công xã Cầu Khởi")
 st.markdown("---")
 
 # =========================================
@@ -117,15 +114,9 @@ if "selected_procedure" not in st.session_state:
 # REMOVE VIETNAMESE ACCENTS
 # =========================================
 def remove_vietnamese_accents(text):
-
+    text = text.replace("đ", "d").replace("Đ", "D")
     text = unicodedata.normalize("NFD", text)
-
-    text = "".join(
-        c for c in text
-        if unicodedata.category(c) != "Mn"
-    )
-
-    return text
+    return "".join(c for c in text if unicodedata.category(c) != "Mn")
 
 # =========================================
 # ALIAS

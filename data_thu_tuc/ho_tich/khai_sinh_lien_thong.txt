@@ -1,11 +1,12 @@
 THỦ TỤC: Liên thông đăng ký khai sinh - đăng ký thường trú - cấp thẻ BHYT cho trẻ em dưới 6 tuổi
 
 TỪ KHOÁ:
-khai sinh liên thông, làm giấy khai sinh, khai sinh online, nhập hộ khẩu trẻ em, cấp thẻ BHYT trẻ em, liên thông khai sinh thường trú BHYT, dịch vụ công liên thông khai sinh, dang ky khai sinh cho con, khai sinh cho con, lien thong khai sinh, dang ky khai sinh cho tre em, đăng ký khai sinh cho trẻ em
+làm giấy khai sinh, khai sinh online, liên thông khai sinh thường trú BHYT, dịch vụ công liên thông khai sinh, dang ky khai sinh cho con, khai sinh cho con, lien thong khai sinh, dang ky khai sinh cho tre em, 3.000722
 
 THÀNH PHẦN HỒ SƠ:
 Tờ khai đăng ký khai sinh (theo mẫu trên dichvucong.gov.vn)
 Giấy chứng sinh bản chính (hoặc văn bản xác nhận của người làm chứng / giấy cam đoan nếu sinh ngoài cơ sở y tế)
+Giấy kết hôn
 Biên bản trẻ bị bỏ rơi (nếu áp dụng)
 Phiếu báo thay đổi hộ khẩu, nhân khẩu
 Sổ hộ khẩu bản chính của cha/mẹ hoặc người nuôi dưỡng
@@ -31,7 +32,7 @@ Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt7.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt8.png]
 
-Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết qua sẽ báo qua tin nhắn SMS).
+Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ).

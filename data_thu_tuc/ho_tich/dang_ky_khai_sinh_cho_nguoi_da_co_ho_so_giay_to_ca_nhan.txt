@@ -1,19 +1,39 @@
 THỦ TỤC: Thủ tục đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân
+
 TỪ KHOÁ:
-dang ky khai sinh cho nguoi lon, đăng ký khai sinh cho nguời lớn, dang ky khai sinh khi da co CCCD, đăng ký khai sinh khi đã có căn cước công dân, dang ky khai sinh khi da co giay to, đăng ký khai sinh khi đã có giấy tờ, lam giay khai sinh cho nguoi lon, làm giấy khai sinh cho người lớn
+đăng ký khai sinh cho nguời lớn, dang ky khai sinh khi da co CCCD, đăng ký khai sinh khi đã có căn cước công dân, dang ky khai sinh khi da co giay to, lam giay khai sinh cho nguoi lon, 1.004772
 
 THÀNH PHẦN HỒ SƠ:
 Tờ khai đăng ký khai sinh(theo mẫu tải trên dichvucong.gov.vn)
 Bản sao toàn bộ hồ sơ, giấy tờ của người yêu cầu có liên quan đến nội dung khai sinh
 Văn bản cam đoan của người yêu cầu (theo mẫu tải trên dichvucong.gov.vn)
+CCCD của cha và mẹ nếu còn sống
+Giấy khai tử của cha và mẹ (nếu đã chết)
 Giấy uỷ quyền (nếu có)
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
-Tìm thủ tục "đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân", chọn cơ quan thực (tỉnh, phường/xã)
-Chọn mục nộp trực tuyến
-Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-Sau khi kê khai thành công, chờ báo tin nhắn hồ sơ đã hoàn thành thì đến trung tâm phục vụ hành chính công xã Cầu Khởi để hoàn tất thủ tục.
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
+
+2. Tìm thủ tục "đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân" hoặc mã số "1.004772", chọn cơ quan thực (tỉnh, phường/xã)
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt1.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt2.png]
+
+3. Chọn mục nộp trực tuyến
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt3.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt4.png]
+
+4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt5.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt6.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt7.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt8.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt9.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt10.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kscgt11.png]
+
+5. Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 05 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).
