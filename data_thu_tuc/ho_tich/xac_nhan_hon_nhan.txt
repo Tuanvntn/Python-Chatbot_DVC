@@ -14,7 +14,7 @@ TRÌNH TỰ THỰC HIỆN:
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
 
-2. Tìm kiếm từ khóa: “Cấp giấy xác nhận tình trạng hôn nhân” hoặc mã số "1.004873", chọn cơ quan thực (tỉnh, phường/xã)
+2. Tìm kiếm từ khóa: “Cấp giấy xác nhận tình trạng hôn nhân” hoặc mã số "1.004873", chọn cơ quan thực hiện(tỉnh, phường/xã)
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn1.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn2.png]
 
@@ -30,7 +30,7 @@ TRÌNH TỰ THỰC HIỆN:
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn9.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn10.png]
 
-5. Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
+5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 - 03 ngày làm việc (trường hợp thông thường).

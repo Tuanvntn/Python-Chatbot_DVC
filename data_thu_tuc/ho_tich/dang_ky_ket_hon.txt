@@ -1,19 +1,36 @@
 THỦ TỤC: Thủ tục đăng ký kết hôn
 
 TỪ KHOÁ:
-dang ky ket hon, đăng ký kết hôn, kết hôn, ket hon, thủ tục đăng ký kết hôn, thủ tục kết hôn, thu tuc dang ky ket hon, thu tuc ket hon
+dang ky ket hon, ket hon, thu tuc dang ky ket hon, thu tuc ket hon, 1.000894
 
 THÀNH PHẦN HỒ SƠ:
 Tờ khai đăng ký kết hôn(theo mẫu tải trên dichvucong.gov.vn)
-Căn cước hoặc căn cước công dân
+Căn cước hoặc căn cước công dân của nam và nữ
+Nếu kết hôn lần 2 trở lên phải có quyết định ly hôn của toà án
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
 
-Tìm thủ tục "đăng ký kết hôn", chọn cơ quan thực (tỉnh, phường/xã)
-Chọn mục nộp trực tuyến
-Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-Sau khi kê khai thành công, chờ báo tin nhắn hồ sơ đã hoàn thành thì cả 2 người nam và nữ mang CCCD hoặc căn cước đến trung tâm phục vụ hành chính công xã Cầu Khởi để hoàn tất thủ tục.
+2.Tìm thủ tục "đăng ký kết hôn" hoặc mã số "1.000894", chọn cơ quan thực (tỉnh, phường/xã)
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh1.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh2.png]
+
+3. Chọn mục nộp trực tuyến
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh3.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh4.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh5.png]
+
+4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh6.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh7.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh8.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh9.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh10.png]
+[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/kh11png]
+
+5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).

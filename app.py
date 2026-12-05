@@ -19,8 +19,28 @@ from datetime import datetime
 # CONFIG
 # =========================================
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = "./data_thu_tuc"
-DB_DIR = "./db"
+DATA_DIR = os.path.join(BASE_DIR, "data_thu_tuc")
+DB_DIR = os.path.join(BASE_DIR, "db")
+FORMS_DIR = os.path.join(BASE_DIR, "mau_ho_so")
+
+WORD_FORMS_BY_PROCEDURE = {
+    "Thủ tục đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân": [
+        {
+            "label": "Tải Tờ khai đăng ký khai sinh (.docx)",
+            "file_name": "to_khai_dang_ky_khai_sinh.docx",
+        },
+        {
+            "label": "Tải Văn bản cam đoan (.docx)",
+            "file_name": "van_ban_cam_doan.docx",
+        },
+    ],
+    "Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh": [
+        {
+            "label": "Tải mẫu giấy uỷ quyền (.docx)",
+            "file_name": "mau_giay_uy_quyen.docx",
+        },
+    ],
+}
 
 EMBED_MODEL = "nomic-embed-text"
 LLM_MODEL = "llama3"
@@ -460,6 +480,7 @@ if user_input:
     with st.chat_message("assistant"):
 
         normalized_input = normalize_query(user_input)
+        procedure_name = None
 
         # =================================
         # TẦNG 1 — HỎI LẠI
@@ -502,6 +523,7 @@ if user_input:
                 )
 
                 if not docs:
+                    log_unknown_query(user_input, reason=f"thiếu dữ liệu trong DB cho: {procedure_name}")
                     response = """
 Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có.
 """
@@ -530,7 +552,38 @@ Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có.
 
         render_message_with_images(response)
 
+        parts = re.split(
+            r"(?=##\s*3\.\s*Trình tự thực hiện|^3\.\s*Trình tự thực hiện)",
+            response,
+            maxsplit=1,
+            flags=re.MULTILINE | re.IGNORECASE,
+        )
+
+        if len(parts) == 2:
+            render_message_with_images(parts[0])
+            rest_text = parts[1]
+        else:
+            render_message_with_images(response)
+            rest_text = None
+
+        if procedure_name:
+            forms = WORD_FORMS_BY_PROCEDURE.get(procedure_name, [])
+            for idx, form in enumerate(forms):
+                form_path = os.path.join(FORMS_DIR, form["file_name"])
+                if os.path.exists(form_path):
+                    with open(form_path, "rb") as f:
+                        st.download_button(
+                            label=form["label"],
+                            data=f.read(),
+                            file_name=form["file_name"],
+                            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            key=f"dl_{procedure_name}_{idx}",
+                        )
+    if rest_text:
+        render_message_with_images(rest_text)
+
     st.session_state.messages.append({
         "role": "assistant",
         "content": response
     })
+

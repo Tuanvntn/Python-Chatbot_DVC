@@ -28,7 +28,7 @@ TRÌNH TỰ THỰC HIỆN:
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt7.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_tu/ktlt8.png]
 
-5. Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
+5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).

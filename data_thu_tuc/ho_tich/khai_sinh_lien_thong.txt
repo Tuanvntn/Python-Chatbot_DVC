@@ -14,17 +14,17 @@ Văn bản đồng ý của cha mẹ + xác nhận của UBND xã (nếu đăng 
 Tờ khai tham gia bảo hiểm y tế cho trẻ dưới 6 tuổi
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
 
-Chọn mục Dịch vụ công liên thông: Khai sinh, khai tử.
+2. Chọn mục Dịch vụ công liên thông: Khai sinh, khai tử.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt1.png]
 
-Chọn thủ tục “Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ BHYT cho trẻ em dưới 6 tuổi”.
+3. Chọn thủ tục “Liên thông đăng ký khai sinh, đăng ký thường trú, cấp thẻ BHYT cho trẻ em dưới 6 tuổi”.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt2.png]
 
-Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
+4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt3.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt4.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt5.png]
@@ -32,7 +32,7 @@ Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt7.png]
 [IMG: data_thu_tuc/ho_tich/anh_huong_dan/khai_sinh/kslt8.png]
 
-Sau khi kê khai thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
+5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ).
