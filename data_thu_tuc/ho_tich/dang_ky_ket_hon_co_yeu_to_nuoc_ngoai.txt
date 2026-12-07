@@ -10,30 +10,30 @@ Giấy xác nhận tình trạng hôn nhân của 2 bên đăng ký kết hôn (
 Giấy xác nhận của tổ chức y tế trong hoặc ngoài nước xác nhận các bên có khả năng nhận thức và làm chủ được hành vi của mình
 
 TRÌNH TỰ THỰC HIỆN:
-1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID (có thể nộp trực tuyến tại nhà).
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID
+[IMG: data_thu_tuc/anh_huong_dan/dn1.jpeg]
+[IMG: data_thu_tuc/anh_huong_dan/dn2.jpeg]
 
 2. Tìm thủ tục "đăng ký kết hôn có yếu tố nước ngoài" hoặc mã số "2.000806", chọn cơ quan thực hiện(tỉnh, phường/xã)
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc1.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc2.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc1.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc2.png]
 
 3. Chọn mục nộp trực tuyến
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc3.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc4.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc3.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc4.png]
 
 4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc5.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc6.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc7.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc8.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc9.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/ket_hon/khnc10.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc5.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc6.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc7.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc8.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc9.png]
+[IMG: data_thu_tuc/anh_huong_dan/ket_hon/khnc10.png]
 
 5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
-05 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).
+05 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ).
 10 ngày làm việc (trường hợp cần phải xác minh).
 
 LỆ PHÍ:

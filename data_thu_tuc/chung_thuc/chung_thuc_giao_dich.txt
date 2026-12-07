@@ -1,19 +1,33 @@
 THỦ TỤC: Thủ tục chứng thực hợp đồng, giao dịch liên quan đến tài sản là động sản, quyền sử dụng đất, nhà ở
 
 TỪ KHOÁ:
-ban xe, bán xe, bán đất, ban đất, chuyển nhượng, chuyen nhuong, mua ban, mua bán, thế chấp, the chap, hợp đồng thế chấp, hop dong the chap, hợp đồng mua bán xe, hop dong mua ban xe, mua ban xe, mua bán xe, mua ban đất, mua ban dat, tặng cho đất, tang cho đất, cho con đất, cho con dat, thế chấp ngân hàng, the chap ngan hang, vay vốn ngân hàng, vay von ngan hang, hợp đồng uỷ quyền, hop dong uy quyen
+ban xe, ban dat, chuyen nhuong, mua ban, the chap, hop dong the chap, hop dong mua ban xe, mua ban xe, mua ban dat, tang cho dat, cho con dat,  the chap ngan hang, vay von ngan hang, hop dong uy quyen, 2.001035
 
 THÀNH PHẦN HỒ SƠ:
-Hợp đồng giao dịch (chuyển nhượng/tặng cho/thế chấp /uỷ quyền)
+Hợp đồng giao dịch (chuyển nhượng/tặng cho/thế chấp /uỷ quyền) tự soạn
 Căn cước hoặc căn cước công dân
 Bản chính giấy chứng nhận quyền sở hữu hoặc các giấy tờ thay thế được pháp luật quy định đối với tài sản
+Giấy uỷ quyền (nếu có)
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
-Tìm thủ tục chứng thực hợp đồng, giao dịch liên quan đến tài sản là động sản, quyền sử dụng đất, nhà ở
-Chọn mục nộp trực tuyến
-Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-Sau khi kê khai thành công thì đến trung tâm phục vụ hành chính công xã Cầu Khởi gặp cán bộ tư pháp để hoàn tất thủ tục.
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID
+[IMG: data_thu_tuc/anh_huong_dan/dn1.jpeg]
+[IMG: data_thu_tuc/anh_huong_dan/dn2.jpeg]
+
+2. Tìm thủ tục chứng thực hợp đồng, giao dịch liên quan đến tài sản là động sản, quyền sử dụng đất, nhà ở hoặc mã thủ tục "2.001035", chọn cơ quan thực (tỉnh, phường/xã)
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/hdgd1.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/hdgd2.png]
+
+3. Chọn mục nộp trực tuyến
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/hdgd3.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/hdgd4.png]
+
+4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/hdgd5.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/hdgd6.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/hdgd7.png]
+
+5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 02 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).
@@ -23,3 +37,5 @@ LỆ PHÍ:
 
 LƯU Ý:
 Nếu là hợp đồng tặng cho tài sản thì phải có giấy khai sinh để chứng minh mối quan hệ khi ký hợp đồng.
+Nếu tài sản chung của vợ và chồng thì phải có giấy kết hôn
+Trường hợp nhờ người khác không có tên trong hợp đồng nộp hồ sơ thì phải có giấy uỷ quyền. Trường hợp người được ủy quyền là ông, bà, cha, mẹ, con, vợ, chồng, anh, chị, em ruột của người ủy quyền thì văn bản ủy quyền không phải chứng thực.

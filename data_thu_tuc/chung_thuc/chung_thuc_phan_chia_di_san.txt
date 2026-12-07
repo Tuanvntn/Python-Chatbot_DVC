@@ -1,7 +1,7 @@
 THỦ TỤC: Thủ tục chứng thực văn bản thỏa thuận phân chia di sản mà di sản là động sản, quyền sử dụng đất, nhà ở
 
 TỪ KHOÁ:
-Thừa kế, thua ke, thừa kế tài sản, thua ke tai san, phan chia di san, phân chia di sản, doi ten so khi cha chet, đổi tên sổ khi cha chết, đổi tên sổ khi mẹ chết, doi ten so khi me chet, cha mẹ chết để lại tài sản, cha me chet de lai tai san, chồng chết để lại tài sản, chong chet de lai tai san, vo chet de lai tai san, vợ chết để lại tài sản
+thua ke, thua ke tai san, phan chia di san, doi ten so khi cha chet, doi ten so khi me chet, cha me chet de lai tai san, chong chet de lai tai san, vo chet de lai tai san, 2.001406
 
 THÀNH PHẦN HỒ SƠ:
 Văn bản phân chia di sản
@@ -10,14 +10,31 @@ Bản chính giấy chứng nhận quyền sở hữu hoặc các giấy tờ th
 Khai sinh, khai tử để chứng minh mối quan hệ giữa các thành viên trong gia đình
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
-Tìm Thủ tục chứng thực văn bản thỏa thuận phân chia di sản mà di sản là động sản, quyền sử dụng đất, nhà ở
-Chọn mục nộp trực tuyến
-Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-Sau khi kê khai thành công thì đến trung tâm phục vụ hành chính công xã Cầu Khởi gặp cán bộ tư pháp để hoàn tất thủ tục.
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID
+[IMG: data_thu_tuc/anh_huong_dan/dn1.jpeg]
+[IMG: data_thu_tuc/anh_huong_dan/dn2.jpeg]
+
+2. Tìm Thủ tục chứng thực văn bản thỏa thuận phân chia di sản mà di sản là động sản, quyền sử dụng đất, nhà ở hoặc mã thủ tục "2.001406", chọn cơ quan thực (tỉnh, phường/xã)
+[IMG: data_thu_tuc/anh_huong_dan/PCDS/pcds1.png]
+[IMG: data_thu_tuc/anh_huong_dan/PCDS/pcds2.png]
+
+3. Chọn mục nộp trực tuyến
+[IMG: data_thu_tuc/anh_huong_dan/PCDS/pcds3.png]
+[IMG: data_thu_tuc/anh_huong_dan/PCDS/pcds4.png]
+
+4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
+[IMG: data_thu_tuc/anh_huong_dan/PCDS/pcds5.png]
+[IMG: data_thu_tuc/anh_huong_dan/PCDS/pcds6.png]
+[IMG: data_thu_tuc/anh_huong_dan/PCDS/pcds7.png]
+
+5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 02 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).
 
 LỆ PHÍ:
 50.000 đồng
+
+LƯU Ý:
+Trường hợp  người để lại di sản không có giấy khai sinh thì trích lục tàng thủ ở công an xã nơi người để lại di sản cư trú trước khi chết để xác định tên của cha và mẹ của người chết.
+Trường hợp người chết có vợ hoặc chồng mà không có giấy kết hôn thì phải giấy xác nhận tình trạng hôn nhân của vợ hoặc chồng hưởng di sản thừa kế.

@@ -217,7 +217,6 @@ def detect_ambiguous_query(query):
 # LOAD MAP
 # =========================================
 @st.cache_data
-@st.cache_data
 def load_keyword_map():
     keyword_map = []
 
@@ -550,7 +549,6 @@ Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có.
                         "procedure_name": procedure_name
                     })
 
-        render_message_with_images(response)
 
         parts = re.split(
             r"(?=##\s*3\.\s*Trình tự thực hiện|^3\.\s*Trình tự thực hiện)",
@@ -579,8 +577,8 @@ Tôi không tìm thấy đủ thông tin trong dữ liệu hiện có.
                             mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                             key=f"dl_{procedure_name}_{idx}",
                         )
-    if rest_text:
-        render_message_with_images(rest_text)
+        if rest_text:
+            render_message_with_images(rest_text)
 
     st.session_state.messages.append({
         "role": "assistant",

@@ -1,21 +1,37 @@
 THỦ TỤC: Thủ tục chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)
 
 TỪ KHOÁ:
-giấy uỷ quyền, giay uy quyen, chữ ký, chu ky, giay uy quyen nhan tro cap, giấy uỷ quyền nhận trợ cấp, nhan
+giay uy quyen, chu ky, giay uy quyen nhan tro cap, 2.000884
 
 THÀNH PHẦN HỒ SƠ:
 Văn bản yêu cầu chứng thực chữ ký (nếu giấy tờ, văn bản bằng tiếng nước ngoài thì phải kèm theo bản dịch ra tiếng việt)
-Căn cước hoặc căn cước công dân
+Căn cước hoặc căn cước công dân của tất cả những người ký vào văn bản
 
 TRÌNH TỰ THỰC HIỆN:
-Truy cập dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
-Tìm thủ tục chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)
-Chọn mục nộp trực tuyến
-Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-Sau khi kê khai thành công thì đến trung tâm phục vụ hành chính công xã Cầu Khởi gặp cán bộ tư pháp để hoàn tất thủ tục.
+1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID
+[IMG: data_thu_tuc/anh_huong_dan/dn1.jpeg]
+[IMG: data_thu_tuc/anh_huong_dan/dn2.jpeg]
+
+2. Tìm thủ tục chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được) hoặc mã thủ tục "2.000884",chọn cơ quan thực (tỉnh, phường/xã)
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/ck1.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/ck2.png]
+
+3. Chọn mục nộp trực tuyến
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/ck3.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/ck4.png]
+
+4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/ck5.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/ck6.png]
+[IMG: data_thu_tuc/anh_huong_dan/chung_thuc/ck7.png]
+
+5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
 THỜI HẠN GIẢI QUYẾT:
 01 ngày làm việc (tính từ khi nộp đầy đủ hồ sơ trực tiếp).
 
 LỆ PHÍ:
-10.000 đồng
+10.000 đồng/ bản
+
+LƯU Ý:
+Tất cả người có tên chuẩn bị ký vào văn bản để chứng thực phải đến Trung tâm phục vụ hành chính công gặp cán bộ Tư pháp rồi mới ký, không được ký trước ở nơi khác.

@@ -11,24 +11,24 @@ THÀNH PHẦN HỒ SƠ:
 
 TRÌNH TỰ THỰC HIỆN:
 1. Truy cập https://dichvucong.gov.vn, đăng nhập bằng tài khoản VNeID.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn1.jpeg]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/dn2.jpeg]
+[IMG: data_thu_tuc/anh_huong_dan/dn1.jpeg]
+[IMG: data_thu_tuc/anh_huong_dan/dn2.jpeg]
 
 2. Tìm kiếm từ khóa: “Cấp giấy xác nhận tình trạng hôn nhân” hoặc mã số "1.004873", chọn cơ quan thực hiện(tỉnh, phường/xã)
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn1.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn2.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn1.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn2.png]
 
 3. Chọn Nộp trực tuyến.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn3.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn3.png]
 
 4. Kê khai thông tin theo mẫu trực tuyến và đính kèm hồ sơ.
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn4.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn5.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn6.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn7.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn8.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn9.png]
-[IMG: data_thu_tuc/ho_tich/anh_huong_dan/hon_nhan/hn10.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn4.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn5.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn6.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn7.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn8.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn9.png]
+[IMG: data_thu_tuc/anh_huong_dan/hon_nhan/hn10.png]
 
 5. Sau khi gửi hồ sơ thành công, chờ cán bộ tiếp nhận hồ sơ (kết quả tiếp nhận và trả kết quả sẽ báo qua tin nhắn SMS).
 
@@ -36,8 +36,8 @@ THỜI HẠN GIẢI QUYẾT:
 - 03 ngày làm việc (trường hợp thông thường).
 - Không quá 23 ngày (nếu phải xác minh).
 
-LỆ PHÍ:
-- 01 bản 15.000 đồng.
+LỆ PHÍ: 15.000 đồng/bản
 
 LƯU Ý:
 Xác nhận tình trang hôn nhân chỉ được tiếp nhận khi công dân có đăng ký thường trú tại xã Cầu Khởi, tỉnh Tây Ninh.
+Nếu thực hiện thay người khác thì phải có giấy uỷ quyền. Trường hợp người được ủy quyền là ông, bà, cha, mẹ, con, vợ, chồng, anh, chị, em ruột của người ủy quyền thì văn bản ủy quyền không phải chứng thực.
